@@ -45,6 +45,15 @@ Pass refuses the call immediately. It is not queued.
 Header: `Retry-After: <seconds>`. Official SDKs expose this as
 `retryAfterSeconds` (TypeScript) / `retry_after_seconds` (Python).
 
+## Who refused
+
+Every error body Pass builds carries `error.source: "pass"`. A lab's own
+error keeps its status and body and gains `error.source: "upstream"` and
+`error.upstream_status` (the lab's HTTP status). Official SDKs expose them
+as `source` / `upstreamStatus` (TypeScript), `source` / `upstream_status`
+(Python) and `source()` / `upstream_status()` (Rust). Retry a Pass
+admission 429 after `Retry-After`; a lab refusal follows the lab's limits.
+
 | `reason` | `scope` | Meaning |
 | --- | --- | --- |
 | `rpm_per_key` | `key` | This key sent too many requests in the last minute |
